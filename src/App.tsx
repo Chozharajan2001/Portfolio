@@ -11,6 +11,7 @@ import { FoundryFloor } from './components/floors/FoundryFloor';
 import { WorksFloor } from './components/floors/WorksFloor';
 import { SignalFloor } from './components/floors/SignalFloor';
 import { CaseStudyModal } from './components/floors/CaseStudyModal';
+import { PreloaderCurtain } from './components/ui/PreloaderCurtain';
 
 function App() {
   const [activeFloor, setActiveFloor] = useState<FloorId>('arrival');
@@ -18,11 +19,16 @@ function App() {
   const [activeClusterIndex, setActiveClusterIndex] = useState(0);
   const [commandOpen, setCommandOpen] = useState(false);
   const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(null);
+  const [sceneReady, setSceneReady] = useState(false);
+  const [preloaderDone, setPreloaderDone] = useState(false);
 
   const scrollProgressRef = useRef(0);
   const lenisRef = useRef<Lenis | null>(null);
 
-  // Initialize Lenis smooth scroll + sync progress with 3D Elevator Camera Rig
+  const handleSceneReady = useCallback(() => {
+    setSceneReady(true);
+  }, []);
+
   useEffect(() => {
     const lenis = new Lenis({
       duration: 1.15,
@@ -57,7 +63,6 @@ function App() {
     };
   }, []);
 
-  // Track which floor is currently centered in viewport
   useEffect(() => {
     const sections = FLOORS.map((f) => document.getElementById(`floor-${f.id}`)).filter(
       (el): el is HTMLElement => Boolean(el)
@@ -80,7 +85,6 @@ function App() {
     return () => observer.disconnect();
   }, []);
 
-  // Cmd+K / Ctrl+K shortcut for Command Palette + 1-5 Elevator Floor hotkeys
   useEffect(() => {
     const handleKey = (e: KeyboardEvent) => {
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
@@ -128,36 +132,40 @@ function App() {
   }, []);
 
   return (
-    <div className="relative min-h-screen bg-[#050508] text-slate-50 overflow-x-hidden">
+    <div className="relative min-h-screen bg-[#060711] text-slate-50 overflow-x-hidden">
+      {!preloaderDone && (
+        <PreloaderCurtain
+          sceneReady={sceneReady}
+          onComplete={() => setPreloaderDone(true)}
+        />
+      )}
+
       <a
         href="#main-content"
-        className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:px-4 focus:py-2 focus:bg-sky-400 focus:text-slate-950 focus:rounded-lg font-medium text-sm"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:px-4 focus:py-2 focus:bg-cyan-400 focus:text-slate-950 focus:rounded-lg font-medium text-sm"
       >
         Skip to content
       </a>
 
-      {/* Fixed 3D WebGL Spatial World */}
       <ObsidianWorldCanvas
         scrollProgressRef={scrollProgressRef}
         activeFloor={activeFloor}
         activeClusterIndex={activeClusterIndex}
+        onSceneReady={handleSceneReady}
       />
 
-      {/* Top Glass Header */}
       <TopHeader
         activeFloor={activeFloor}
         onSelectFloor={handleSelectFloor}
         onOpenCommand={() => setCommandOpen(true)}
       />
 
-      {/* Right-Edge Vertical UI Elevator + Mobile Dock */}
       <GlassElevatorNav
         activeFloor={activeFloor}
         scrollProgress={scrollProgress}
         onSelectFloor={handleSelectFloor}
       />
 
-      {/* Continuous Scrollable 5-Floor Content */}
       <main id="main-content" className="relative z-10 lg:pr-40">
         <ArrivalFloor onSelectFloor={handleSelectFloor} />
         <OriginFloor onSelectFloor={handleSelectFloor} />
@@ -170,7 +178,6 @@ function App() {
         <SignalFloor onSelectFloor={handleSelectFloor} />
       </main>
 
-      {/* Modals */}
       <CommandPalette
         isOpen={commandOpen}
         onClose={() => setCommandOpen(false)}

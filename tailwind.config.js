@@ -4,15 +4,20 @@ export default {
   theme: {
     extend: {
       colors: {
-        void: '#050508',
-        obsidian: '#0F1117',
-        elevated: '#161922',
-        ice: '#38BDF8',
+        void: '#060711',
+        obsidian: '#0D1120',
+        elevated: '#141B30',
+        cyan: {
+          electric: '#22D3EE',
+        },
+        violet: {
+          aurora: '#A78BFA',
+        },
         amber: {
-          compliance: '#F59E0B',
+          compliance: '#FBBF24',
         },
         emerald: {
-          signal: '#10B981',
+          signal: '#34D399',
         },
       },
       fontFamily: {
@@ -21,9 +26,10 @@ export default {
         mono: ['"JetBrains Mono"', 'ui-monospace', 'monospace'],
       },
       boxShadow: {
-        'glass': '0 8px 32px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.08)',
-        'ice-glow': '0 0 30px rgba(56, 189, 248, 0.28)',
-        'amber-glow': '0 0 28px rgba(245, 158, 11, 0.24)',
+        glass: '0 12px 40px rgba(2, 6, 23, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.1)',
+        'cyan-glow': '0 0 32px rgba(34, 211, 238, 0.32)',
+        'violet-glow': '0 0 34px rgba(167, 139, 250, 0.3)',
+        'amber-glow': '0 0 30px rgba(251, 191, 36, 0.28)',
       },
     },
   },

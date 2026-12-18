@@ -8,7 +8,8 @@ import {
   FloorId,
 } from '../../data/portfolioData';
 import { SpatialCard } from '../ui/SpatialCard';
-import newProfileImg from '../../assets/images/NewProfile.png';
+import { KineticHeading } from '../ui/KineticHeading';
+import newProfileImg from '../../assets/images/NewProfile.jpg';
 
 interface OriginFloorProps {
   onSelectFloor: (floorId: FloorId) => void;
@@ -22,90 +23,88 @@ export const OriginFloor: React.FC<OriginFloorProps> = ({ onSelectFloor }) => {
     <section
       id="floor-origin"
       data-floor="origin"
-      className="relative min-h-screen flex items-center py-24 px-4 sm:px-8"
+      className="relative lg:min-h-screen flex items-center py-20 lg:py-20 pb-24 lg:pb-16 px-4 sm:px-8 scroll-mt-16"
     >
-      <div className="w-full max-w-6xl mx-auto space-y-10">
+      <div className="w-full max-w-6xl mx-auto space-y-6">
         {/* Floor Header */}
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 18 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.25 }}
-          transition={{ duration: 0.6 }}
-          className="space-y-2"
+          viewport={{ once: true, amount: 0.2 }}
+          transition={{ duration: 0.55 }}
+          className="space-y-1.5"
         >
-          <div className="font-mono text-xs tracking-widest text-sky-400 uppercase">
+          <div className="font-mono text-xs tracking-widest text-cyan-300 uppercase">
             02 // ORIGIN &amp; IMPACT TIMELINE
           </div>
-          <h2 className="font-display text-3xl sm:text-5xl font-bold tracking-tight text-slate-50">
-            Engineering Track Record
-          </h2>
-          <p className="text-slate-400 max-w-2xl text-base sm:text-lg">
+          <KineticHeading
+            text="Engineering Track Record"
+            accentWord="Record"
+            className="font-display text-3xl sm:text-4xl lg:text-[42px] font-bold tracking-tight text-slate-50"
+          />
+          <p className="text-slate-300 max-w-2xl text-sm sm:text-base">
             Shipping production compliance, enterprise authorization, and AI workflows with measurable operational impact.
           </p>
         </motion.div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
-          {/* Left Identity Dossier */}
-          <SpatialCard className="lg:col-span-4 p-6 flex flex-col justify-between gap-6">
-            <div className="space-y-5">
-              <div className="flex items-center gap-4">
-                <div className="relative w-20 h-20 rounded-2xl overflow-hidden border border-sky-400/40 shrink-0 bg-slate-900 group">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+          {/* Left Identity Dossier (compact enough to fit comfortably inside 900px desktop) */}
+          <SpatialCard className="lg:col-span-4 p-5 flex flex-col justify-between gap-4">
+            <div className="space-y-4">
+              <div className="flex items-center gap-3.5">
+                <div className="relative w-16 h-16 rounded-2xl overflow-hidden border border-cyan-400/50 shrink-0 bg-slate-900 group shadow-cyan-glow">
                   <img
                     src={newProfileImg}
                     alt="CHOZHARAJAN M — Full Stack Engineer"
-                    className="w-full h-full object-cover grayscale-[20%] group-hover:grayscale-0 group-hover:scale-105 transition-all duration-500"
-                    onError={(e) => {
-                      const target = e.target as HTMLImageElement;
-                      target.style.display = 'none';
-                    }}
+                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                   />
-                  <span className="absolute bottom-1 right-1 px-1 py-0.5 rounded bg-black/75 font-mono text-[8px] text-sky-300 border border-white/10">
+                  <span className="absolute bottom-1 right-1 px-1 py-0.5 rounded bg-black/80 font-mono text-[8px] text-cyan-300 border border-cyan-400/30">
                     CM
                   </span>
                 </div>
                 <div>
-                  <h3 className="font-display text-lg font-bold text-slate-100">CHOZHARAJAN M</h3>
-                  <p className="text-xs text-sky-300 font-mono">Full Stack Engineer</p>
-                  <p className="text-xs text-slate-400 mt-1">Tamil Nadu, India</p>
+                  <h3 className="font-display text-lg font-bold text-slate-50">CHOZHARAJAN M</h3>
+                  <p className="text-xs text-cyan-300 font-mono">Full Stack Engineer</p>
+                  <p className="text-xs text-slate-300 mt-0.5">Tamil Nadu, India</p>
                 </div>
               </div>
 
-              {/* 4 Production Impact Counters */}
-              <div className="grid grid-cols-2 gap-3">
-                <div className="rounded-xl bg-white/[0.03] border border-white/10 p-3">
-                  <div className="font-display text-2xl font-bold text-sky-300">2+ Yrs</div>
-                  <div className="font-mono text-[10px] text-slate-400 uppercase mt-0.5">
+              {/* 4 High-Contrast Production Counters */}
+              <div className="grid grid-cols-2 gap-2.5">
+                <div className="rounded-xl bg-cyan-400/[0.06] border border-cyan-400/20 p-2.5">
+                  <div className="font-display text-xl font-bold text-cyan-300">2+ Yrs</div>
+                  <div className="font-mono text-[10px] text-slate-300 uppercase mt-0.5">
                     Production Dev
                   </div>
                 </div>
-                <div className="rounded-xl bg-white/[0.03] border border-white/10 p-3">
-                  <div className="font-display text-2xl font-bold text-amber-300">100%</div>
-                  <div className="font-mono text-[10px] text-slate-400 uppercase mt-0.5">
+                <div className="rounded-xl bg-amber-400/[0.06] border border-amber-400/25 p-2.5">
+                  <div className="font-display text-xl font-bold text-amber-300">100%</div>
+                  <div className="font-mono text-[10px] text-slate-300 uppercase mt-0.5">
                     ZATCA First Pass
                   </div>
                 </div>
-                <div className="rounded-xl bg-white/[0.03] border border-white/10 p-3">
-                  <div className="font-display text-2xl font-bold text-emerald-300">7+</div>
-                  <div className="font-mono text-[10px] text-slate-400 uppercase mt-0.5">
+                <div className="rounded-xl bg-emerald-400/[0.06] border border-emerald-400/20 p-2.5">
+                  <div className="font-display text-xl font-bold text-emerald-300">7+</div>
+                  <div className="font-mono text-[10px] text-slate-300 uppercase mt-0.5">
                     Live Systems
                   </div>
                 </div>
-                <div className="rounded-xl bg-white/[0.03] border border-white/10 p-3">
-                  <div className="font-display text-2xl font-bold text-slate-100">Zero</div>
-                  <div className="font-mono text-[10px] text-slate-400 uppercase mt-0.5">
+                <div className="rounded-xl bg-violet-400/[0.07] border border-violet-400/25 p-2.5">
+                  <div className="font-display text-xl font-bold text-violet-200">Zero</div>
+                  <div className="font-mono text-[10px] text-slate-300 uppercase mt-0.5">
                     Penalty Rollouts
                   </div>
                 </div>
               </div>
 
               {/* Education Block */}
-              <div className="rounded-xl bg-white/[0.03] border border-white/10 p-4 space-y-1.5">
-                <div className="flex items-center gap-2 text-xs font-mono text-sky-400 uppercase">
-                  <GraduationCap className="w-4 h-4" />
+              <div className="rounded-xl bg-white/[0.04] border border-white/10 p-3.5 space-y-1">
+                <div className="flex items-center gap-2 text-[11px] font-mono text-violet-300 uppercase">
+                  <GraduationCap className="w-3.5 h-3.5" />
                   <span>Education</span>
                 </div>
                 <div className="text-sm font-semibold text-slate-100">{EDUCATION.degree}</div>
-                <div className="text-xs text-slate-400">{EDUCATION.institution}</div>
+                <div className="text-xs text-slate-300">{EDUCATION.institution}</div>
                 <div className="flex items-center justify-between pt-1 font-mono text-[11px] text-emerald-300">
                   <span>{EDUCATION.period}</span>
                   <span>{EDUCATION.score}</span>
@@ -116,7 +115,7 @@ export const OriginFloor: React.FC<OriginFloorProps> = ({ onSelectFloor }) => {
             <button
               type="button"
               onClick={() => onSelectFloor('signal')}
-              className="w-full py-3 rounded-xl bg-sky-400/15 hover:bg-sky-400/25 border border-sky-400/40 text-sky-200 font-medium text-sm flex items-center justify-center gap-2 transition-colors"
+              className="w-full py-2.5 rounded-xl bg-gradient-to-r from-cyan-400/20 to-violet-400/20 hover:from-cyan-400/30 hover:to-violet-400/30 border border-cyan-400/45 text-cyan-100 font-semibold text-sm flex items-center justify-center gap-2 transition-all"
             >
               <span>Initiate Contact</span>
               <ArrowRight className="w-4 h-4" />
@@ -124,40 +123,42 @@ export const OriginFloor: React.FC<OriginFloorProps> = ({ onSelectFloor }) => {
           </SpatialCard>
 
           {/* Right Column: Experience Timeline + Engineering Pillars */}
-          <div className="lg:col-span-8 space-y-6 flex flex-col justify-between">
+          <div className="lg:col-span-8 space-y-4 flex flex-col justify-between">
             {EXPERIENCE.map((exp) => (
-              <SpatialCard key={exp.company} className="p-6 sm:p-7 space-y-4">
-                <div className="flex flex-wrap items-start justify-between gap-3 border-b border-white/10 pb-4">
+              <SpatialCard key={exp.company} className="p-5 sm:p-6 space-y-3.5">
+                <div className="flex flex-wrap items-start justify-between gap-2 border-b border-white/10 pb-3">
                   <div className="flex items-start gap-3">
-                    <div className="w-10 h-10 rounded-xl bg-amber-400/10 border border-amber-400/30 flex items-center justify-center text-amber-300 shrink-0">
-                      <Briefcase className="w-5 h-5" />
+                    <div className="w-9 h-9 rounded-xl bg-amber-400/15 border border-amber-400/35 flex items-center justify-center text-amber-300 shrink-0">
+                      <Briefcase className="w-4 h-4" />
                     </div>
                     <div>
-                      <h3 className="font-display text-xl font-bold text-slate-50">{exp.role}</h3>
-                      <div className="flex items-center gap-2 text-sm text-sky-300 font-medium">
+                      <h3 className="font-display text-lg sm:text-xl font-bold text-slate-50">
+                        {exp.role}
+                      </h3>
+                      <div className="flex items-center gap-2 text-xs sm:text-sm text-cyan-300 font-medium">
                         <span>{exp.company}</span>
-                        <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-emerald-400/10 border border-emerald-400/25 font-mono text-[10px] text-emerald-300">
+                        <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-emerald-400/15 border border-emerald-400/35 font-mono text-[10px] text-emerald-200">
                           <ShieldCheck className="w-3 h-3" />
                           LEAD
                         </span>
                       </div>
                     </div>
                   </div>
-                  <div className="text-right font-mono text-xs text-slate-400">
+                  <div className="text-right font-mono text-xs text-slate-300">
                     <div>{exp.period}</div>
-                    <div className="text-slate-500">{exp.location}</div>
+                    <div className="text-slate-400">{exp.location}</div>
                   </div>
                 </div>
 
-                <p className="text-sm sm:text-base text-slate-300 leading-relaxed">{exp.summary}</p>
+                <p className="text-xs sm:text-sm text-slate-200 leading-relaxed">{exp.summary}</p>
 
-                <ul className="grid grid-cols-1 md:grid-cols-2 gap-3 pt-1">
+                <ul className="grid grid-cols-1 md:grid-cols-2 gap-2.5">
                   {exp.outcomes.map((outcome) => (
                     <li
                       key={outcome}
-                      className="flex items-start gap-2.5 text-xs sm:text-sm text-slate-300 bg-white/[0.025] border border-white/[0.07] rounded-xl p-3"
+                      className="flex items-start gap-2 text-xs text-slate-200 bg-white/[0.035] border border-white/10 rounded-xl p-2.5"
                     >
-                      <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
+                      <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400 shrink-0 mt-0.5" />
                       <span>{outcome}</span>
                     </li>
                   ))}
@@ -165,9 +166,9 @@ export const OriginFloor: React.FC<OriginFloorProps> = ({ onSelectFloor }) => {
               </SpatialCard>
             ))}
 
-            {/* Animated Engineering Approach Switcher */}
-            <SpatialCard className="p-6 space-y-4">
-              <div className="flex flex-wrap gap-2">
+            {/* Single-Row Scrollable Tabs on Mobile + Animated Pillar Body */}
+            <SpatialCard className="p-5 space-y-3">
+              <div className="flex flex-nowrap overflow-x-auto scrollbar-none gap-2 pb-1">
                 {ABOUT_PILLARS.map((tab) => {
                   const isActive = tab.id === activePillar;
                   return (
@@ -175,10 +176,10 @@ export const OriginFloor: React.FC<OriginFloorProps> = ({ onSelectFloor }) => {
                       key={tab.id}
                       type="button"
                       onClick={() => setActivePillar(tab.id)}
-                      className={`px-3.5 py-1.5 rounded-lg font-mono text-xs transition-all ${
+                      className={`px-3.5 py-1.5 rounded-lg font-mono text-xs whitespace-nowrap shrink-0 transition-all ${
                         isActive
-                          ? 'bg-sky-400/15 text-sky-200 border border-sky-400/45'
-                          : 'bg-white/[0.03] text-slate-400 border border-white/10 hover:text-slate-200'
+                          ? 'bg-gradient-to-r from-cyan-400/20 to-violet-400/20 text-cyan-100 border border-cyan-400/50'
+                          : 'bg-white/[0.04] text-slate-300 border border-white/10 hover:text-white'
                       }`}
                     >
                       {tab.label}
@@ -190,16 +191,16 @@ export const OriginFloor: React.FC<OriginFloorProps> = ({ onSelectFloor }) => {
               <AnimatePresence mode="wait">
                 <motion.div
                   key={currentPillar.id}
-                  initial={{ opacity: 0, y: 8 }}
+                  initial={{ opacity: 0, y: 6 }}
                   animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -8 }}
+                  exit={{ opacity: 0, y: -6 }}
                   transition={{ duration: 0.2 }}
-                  className="space-y-2"
+                  className="space-y-1.5"
                 >
-                  <h4 className="font-display text-lg font-semibold text-slate-100">
+                  <h4 className="font-display text-base sm:text-lg font-semibold text-slate-50">
                     {currentPillar.heading}
                   </h4>
-                  <p className="text-sm sm:text-base text-slate-300 leading-relaxed">
+                  <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
                     {currentPillar.body}
                   </p>
                 </motion.div>
