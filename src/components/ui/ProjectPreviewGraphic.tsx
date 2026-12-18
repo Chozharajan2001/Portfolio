@@ -6,10 +6,42 @@ interface ProjectPreviewGraphicProps {
 }
 
 /**
- * Vivid Aurora-toned SaaS & architecture miniature graphics with spacious, legible labels.
+ * Vivid Aurora-toned SaaS & architecture miniature graphics grounded in verified project facts.
  */
 export const ProjectPreviewGraphic: React.FC<ProjectPreviewGraphicProps> = ({ type }) => {
   switch (type) {
+    case 'curtain':
+      return (
+        <div className="relative h-44 w-full overflow-hidden rounded-xl bg-[#070A16] border border-amber-400/25 p-3 flex flex-col justify-between">
+          <div className="flex items-center justify-between text-[10px] font-mono text-slate-300 border-b border-white/10 pb-1.5">
+            <span className="text-amber-300 font-medium">CURTAIN // PII GATE</span>
+            <span className="text-emerald-300">74/74 CHECKS</span>
+          </div>
+
+          <div className="flex items-center justify-between gap-1.5 my-1.5">
+            <div className="flex-1 rounded-lg border border-cyan-400/30 bg-cyan-400/10 p-2 text-center">
+              <div className="text-[9px] font-mono text-cyan-200">FINDER</div>
+              <div className="text-[10px] font-semibold text-slate-100">Muse + SAM</div>
+            </div>
+            <span className="text-amber-300 font-mono text-xs">→</span>
+            <div className="flex-1 rounded-lg border border-white/15 bg-black/70 p-2 text-center">
+              <div className="text-[9px] font-mono text-slate-400">REDACT</div>
+              <div className="text-[10px] font-semibold text-slate-100">Mask + Strip</div>
+            </div>
+            <span className="text-emerald-300 font-mono text-xs">→</span>
+            <div className="flex-1 rounded-lg border border-emerald-400/40 bg-emerald-400/15 p-2 text-center">
+              <div className="text-[9px] font-mono text-emerald-200">ATTACKER</div>
+              <div className="text-[10px] font-semibold text-emerald-100">0/22 Leaked</div>
+            </div>
+          </div>
+
+          <div className="rounded-lg bg-black/50 border border-white/10 px-2.5 py-1.5 flex items-center justify-between font-mono text-[9px]">
+            <span className="text-slate-300">RECALL 0.909 · MCP STDIO</span>
+            <span className="text-amber-300">$1.18 / 99 CALLS</span>
+          </div>
+        </div>
+      );
+
     case 'omnichat':
       return (
         <div className="relative h-44 w-full overflow-hidden rounded-xl bg-[#070A16] border border-cyan-400/20 p-3 flex flex-col justify-between">
@@ -39,10 +71,10 @@ export const ProjectPreviewGraphic: React.FC<ProjectPreviewGraphicProps> = ({ ty
             <div className="col-span-8 rounded-lg bg-black/45 border border-violet-400/20 p-2 flex flex-col justify-between">
               <div className="space-y-1.5">
                 <div className="ml-auto w-4/5 rounded-md bg-cyan-400/15 border border-cyan-400/30 px-2 py-1 text-[9px] text-cyan-100">
-                  Stream multi-model diff...
+                  SSE stream + context trim
                 </div>
                 <div className="w-full rounded-md bg-violet-400/10 border border-violet-400/25 px-2 py-1 text-[9px] text-slate-200">
-                  AES-256-GCM vault · Tauri OK
+                  AES-256-GCM vault · Prisma
                 </div>
               </div>
               <div className="h-1.5 w-full rounded-full bg-white/10 overflow-hidden">
@@ -52,7 +84,7 @@ export const ProjectPreviewGraphic: React.FC<ProjectPreviewGraphicProps> = ({ ty
           </div>
 
           <div className="flex items-center justify-between text-[9px] font-mono text-slate-400">
-            <span>TAURI · DOCKER</span>
+            <span>TAURI 2.0 · DOCKER</span>
             <span className="text-emerald-300">SQLITE / PG</span>
           </div>
         </div>
@@ -63,7 +95,7 @@ export const ProjectPreviewGraphic: React.FC<ProjectPreviewGraphicProps> = ({ ty
         <div className="relative h-44 w-full overflow-hidden rounded-xl bg-[#070A16] border border-amber-400/25 p-3 flex flex-col justify-between">
           <div className="flex items-center justify-between text-[10px] font-mono text-slate-300 border-b border-white/10 pb-1.5">
             <span className="text-amber-300 font-medium">ZATCA PHASE-2</span>
-            <span className="text-emerald-300">100% CLEARED</span>
+            <span className="text-emerald-300">IN-HOUSE ENGINE</span>
           </div>
 
           <div className="flex items-center justify-between gap-1.5 my-1.5">
@@ -74,18 +106,18 @@ export const ProjectPreviewGraphic: React.FC<ProjectPreviewGraphicProps> = ({ ty
             <span className="text-amber-300 font-mono text-xs">→</span>
             <div className="flex-1 rounded-lg border border-amber-400/45 bg-amber-400/15 p-2 text-center">
               <div className="text-[9px] font-mono text-amber-200">02</div>
-              <div className="text-[11px] font-semibold text-amber-100">X.509</div>
+              <div className="text-[11px] font-semibold text-amber-100">OpenSSL</div>
             </div>
             <span className="text-emerald-300 font-mono text-xs">→</span>
             <div className="flex-1 rounded-lg border border-emerald-400/45 bg-emerald-400/15 p-2 text-center">
               <div className="text-[9px] font-mono text-emerald-200">03</div>
-              <div className="text-[11px] font-semibold text-emerald-100">CSID</div>
+              <div className="text-[11px] font-semibold text-emerald-100">ZATCA API</div>
             </div>
           </div>
 
           <div className="rounded-lg bg-black/50 border border-white/10 px-2.5 py-1.5 flex items-center justify-between font-mono text-[9px]">
-            <span className="text-slate-300">C14N + TLV QR</span>
-            <span className="text-emerald-300">0 PENALTIES</span>
+            <span className="text-slate-300">C14N + AES/RSA</span>
+            <span className="text-amber-300">PRE-VALIDATOR</span>
           </div>
         </div>
       );
@@ -94,14 +126,14 @@ export const ProjectPreviewGraphic: React.FC<ProjectPreviewGraphicProps> = ({ ty
       return (
         <div className="relative h-44 w-full overflow-hidden rounded-xl bg-[#070A16] border border-violet-400/20 p-3 flex flex-col justify-between">
           <div className="flex items-center justify-between text-[10px] font-mono text-slate-300 border-b border-white/10 pb-1.5">
-            <span className="text-slate-100">Monaco Studio</span>
+            <span className="text-slate-100">OfflineMd · Monaco</span>
             <span className="text-cyan-300">DEXIE PWA</span>
           </div>
 
           <div className="grid grid-cols-2 gap-2 flex-1 my-2">
             <div className="rounded-lg border border-white/10 bg-black/60 p-2 font-mono text-[9px] leading-relaxed space-y-0.5">
               <div className="text-cyan-300"># Spec Doc</div>
-              <div className="text-slate-300">Offline DB</div>
+              <div className="text-slate-300">Unified.js</div>
               <div className="text-violet-300">```mermaid</div>
               <div className="text-emerald-300">A --&gt; B</div>
             </div>
@@ -112,7 +144,7 @@ export const ProjectPreviewGraphic: React.FC<ProjectPreviewGraphicProps> = ({ ty
                 <div className="h-1 w-full rounded bg-slate-400/45" />
               </div>
               <div className="h-10 rounded border border-violet-400/40 bg-violet-400/15 flex items-center justify-center font-mono text-[9px] text-violet-200">
-                MERMAID SVG
+                MERMAID 11
               </div>
             </div>
           </div>
@@ -128,14 +160,14 @@ export const ProjectPreviewGraphic: React.FC<ProjectPreviewGraphicProps> = ({ ty
       return (
         <div className="relative h-44 w-full overflow-hidden rounded-xl bg-[#070A16] border border-amber-400/20 p-3 flex flex-col justify-between">
           <div className="flex items-center justify-between text-[10px] font-mono text-slate-300 border-b border-white/10 pb-1.5">
-            <span className="text-slate-100">LHDN MYINVOIS</span>
-            <span className="text-amber-300">INDEX TUNED</span>
+            <span className="text-slate-100">LHDN MALAYSIA</span>
+            <span className="text-amber-300">R&amp;D + SDK</span>
           </div>
           <div className="space-y-1.5 my-2">
             {[
-              { label: 'Template Schema', status: 'DYNAMIC' },
-              { label: 'Mongo Aggregation', status: 'FAST QUERY' },
-              { label: 'OpenSSL & Crypto', status: 'SIGNED' },
+              { label: 'UBL 2.1 XML Parser', status: 'SDK' },
+              { label: 'Payload Signing Flow', status: 'OPENSSL' },
+              { label: 'Architecture & Review', status: 'TECH LEAD' },
             ].map((row) => (
               <div
                 key={row.label}
@@ -147,8 +179,8 @@ export const ProjectPreviewGraphic: React.FC<ProjectPreviewGraphicProps> = ({ ty
             ))}
           </div>
           <div className="text-[9px] font-mono text-slate-400 flex justify-between">
-            <span>MALAYSIA REGTECH</span>
-            <span className="text-emerald-300">READY</span>
+            <span>DIGICOGNIT R&amp;D</span>
+            <span className="text-emerald-300">MODULAR</span>
           </div>
         </div>
       );
@@ -157,14 +189,14 @@ export const ProjectPreviewGraphic: React.FC<ProjectPreviewGraphicProps> = ({ ty
       return (
         <div className="relative h-44 w-full overflow-hidden rounded-xl bg-[#070A16] border border-emerald-400/20 p-3 flex flex-col justify-between">
           <div className="flex items-center justify-between text-[10px] font-mono text-slate-300 border-b border-white/10 pb-1.5">
-            <span className="text-slate-100">RBAC + ABAC</span>
-            <span className="text-emerald-300">FIELD-LEVEL</span>
+            <span className="text-slate-100">COGNIT FLOW</span>
+            <span className="text-emerald-300">RBAC + ABAC</span>
           </div>
           <div className="grid grid-cols-3 gap-1.5 my-2">
             {[
               { t: 'Policy', s: 'Temporal' },
               { t: 'DAG', s: 'No Cycles' },
-              { t: 'O2C', s: 'Auto-Fetch' },
+              { t: 'O2C', s: 'ACID' },
             ].map((item) => (
               <div
                 key={item.t}
@@ -176,8 +208,8 @@ export const ProjectPreviewGraphic: React.FC<ProjectPreviewGraphicProps> = ({ ty
             ))}
           </div>
           <div className="text-[9px] font-mono text-slate-400 flex justify-between">
-            <span>LOW-CODE O2C</span>
-            <span className="text-cyan-300">RUNTIME ROLES</span>
+            <span>ROW/FIELD SECURITY</span>
+            <span className="text-cyan-300">BATCH IMPORT</span>
           </div>
         </div>
       );
@@ -187,10 +219,10 @@ export const ProjectPreviewGraphic: React.FC<ProjectPreviewGraphicProps> = ({ ty
         <div className="relative h-44 w-full overflow-hidden rounded-xl bg-[#070A16] border border-cyan-400/20 p-3 flex flex-col justify-between">
           <div className="flex items-center justify-between text-[10px] font-mono text-slate-300 border-b border-white/10 pb-1.5">
             <span className="text-slate-100">MULTI-STORE POS</span>
-            <span className="text-emerald-300">SOCKET.IO</span>
+            <span className="text-emerald-300">REDIS + WS</span>
           </div>
           <div className="grid grid-cols-3 gap-1.5 my-2">
-            {['STORE 01', 'CORE HUB', 'STORE 02'].map((node, i) => (
+            {['STORE 01', 'REDIS HUB', 'STORE 02'].map((node, i) => (
               <div
                 key={node}
                 className={`py-3 px-1 rounded-lg border text-[9px] font-mono text-center whitespace-nowrap ${
@@ -204,8 +236,8 @@ export const ProjectPreviewGraphic: React.FC<ProjectPreviewGraphicProps> = ({ ty
             ))}
           </div>
           <div className="text-[9px] font-mono text-slate-400 flex justify-between">
-            <span>ZUSTAND + RBAC</span>
-            <span className="text-emerald-300">LIVE SYNC</span>
+            <span>OFFLINE BUFFERS</span>
+            <span className="text-emerald-300">SOCKET.IO</span>
           </div>
         </div>
       );
@@ -215,13 +247,13 @@ export const ProjectPreviewGraphic: React.FC<ProjectPreviewGraphicProps> = ({ ty
         <div className="relative h-44 w-full overflow-hidden rounded-xl bg-[#070A16] border border-violet-400/20 p-3 flex flex-col justify-between">
           <div className="flex items-center justify-between text-[10px] font-mono text-slate-300 border-b border-white/10 pb-1.5">
             <span className="text-slate-100">JOBTAILOR ATS</span>
-            <span className="text-violet-300">KANBAN CRM</span>
+            <span className="text-violet-300">TURBOREPO</span>
           </div>
           <div className="grid grid-cols-3 gap-1.5 my-2">
             {[
-              { col: 'SAVED', count: '12' },
-              { col: 'TAILOR', count: '08' },
-              { col: 'OFFERS', count: '04' },
+              { col: 'APPLIED', count: '10+/d' },
+              { col: 'TAILOR', count: 'ATS' },
+              { col: 'CRM', count: 'PDF' },
             ].map((k) => (
               <div key={k.col} className="rounded-lg border border-white/10 bg-white/[0.04] p-2 text-center">
                 <div className="font-mono text-[9px] text-slate-300">{k.col}</div>
@@ -230,7 +262,7 @@ export const ProjectPreviewGraphic: React.FC<ProjectPreviewGraphicProps> = ({ ty
             ))}
           </div>
           <div className="text-[9px] font-mono text-slate-400 flex justify-between">
-            <span>OPENAI SCORING</span>
+            <span>JWT + BCRYPT</span>
             <span className="text-violet-300">CLOUDINARY</span>
           </div>
         </div>

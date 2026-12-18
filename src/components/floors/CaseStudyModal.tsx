@@ -116,7 +116,11 @@ export const CaseStudyModal: React.FC<CaseStudyModalProps> = ({ project, onClose
                   className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-medium text-slate-100 transition-colors"
                 >
                   <Github className="w-4 h-4" />
-                  <span>GitHub Profile</span>
+                  <span>
+                    {project.githubUrl === 'https://github.com/Chozharajan2001'
+                      ? 'GitHub Profile (Proprietary)'
+                      : 'View Source Repo'}
+                  </span>
                 </a>
                 {project.liveUrl && (
                   <a

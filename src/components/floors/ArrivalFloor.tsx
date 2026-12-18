@@ -27,7 +27,7 @@ export const ArrivalFloor: React.FC<ArrivalFloorProps> = ({ onSelectFloor }) => 
           <div className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full obsidian-glass border-cyan-400/30">
             <span className="w-2 h-2 rounded-full bg-emerald-400 animate-signal-dot" />
             <span className="font-mono text-[11px] tracking-[0.15em] text-cyan-100 uppercase">
-              Available for Work · RegTech &amp; AI
+              Available Immediately · Remote Full Stack &amp; AI
             </span>
           </div>
 
@@ -40,8 +40,9 @@ export const ArrivalFloor: React.FC<ArrivalFloorProps> = ({ onSelectFloor }) => 
               className="font-display text-4xl sm:text-6xl xl:text-[64px] font-bold tracking-tight text-slate-50 leading-[1.03]"
             />
             <p className="text-base sm:text-xl text-slate-200 max-w-xl leading-relaxed font-normal">
-              Architecting <span className="text-cyan-300 font-medium">AI-Integrated</span> &amp;{' '}
-              <span className="text-violet-300 font-medium">Enterprise Compliance</span> Systems
+              Full Stack Engineer building{' '}
+              <span className="text-cyan-300 font-medium">AI-Integrated Applications</span>,{' '}
+              <span className="text-violet-300 font-medium">Compliance Systems</span> &amp; Agent Benchmarks
             </p>
           </div>
 

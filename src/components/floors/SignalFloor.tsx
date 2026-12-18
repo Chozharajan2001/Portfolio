@@ -134,7 +134,7 @@ export const SignalFloor: React.FC<SignalFloorProps> = ({ onSelectFloor }) => {
               className="font-display text-3xl sm:text-5xl font-bold tracking-tight text-slate-50"
             />
             <p className="text-slate-300 text-sm sm:text-base max-w-xl">
-              Open to full-time engineering roles, RegTech architecture consulting, and AI product builds.
+              {CONTACT_INFO.availability} — open to remote full-stack and AI-application engineering roles.
             </p>
           </motion.div>
 

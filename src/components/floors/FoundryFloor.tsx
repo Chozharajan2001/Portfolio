@@ -12,9 +12,9 @@ interface FoundryFloorProps {
 }
 
 const tierBadgeStyles = {
-  Core: 'bg-cyan-400/15 text-cyan-200 border-cyan-400/40',
-  Production: 'bg-emerald-400/15 text-emerald-200 border-emerald-400/40',
-  Specialized: 'bg-amber-400/15 text-amber-200 border-amber-400/40',
+  Production: 'bg-cyan-400/15 text-cyan-200 border-cyan-400/40',
+  Project: 'bg-emerald-400/15 text-emerald-200 border-emerald-400/40',
+  Exposure: 'bg-amber-400/15 text-amber-200 border-amber-400/40',
 } as const;
 
 export const FoundryFloor: React.FC<FoundryFloorProps> = ({
