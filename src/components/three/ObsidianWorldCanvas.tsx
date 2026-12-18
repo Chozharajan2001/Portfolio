@@ -1,6 +1,6 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { Canvas, useFrame, useThree } from '@react-three/fiber';
-import { Float, Sparkles } from '@react-three/drei';
+import { Environment, Float, Lightformer, RoundedBox, Sparkles } from '@react-three/drei';
 import * as THREE from 'three';
 import { FloorId } from '../../data/portfolioData';
 
@@ -11,8 +11,7 @@ interface ObsidianWorldCanvasProps {
 }
 
 /**
- * Animation 1: Smooth Elevator Camera Flight Rig
- * Interpolates camera vertical elevator shaft position & focal tilt from Lenis scroll progress.
+ * Smooth Elevator Camera Flight Rig
  */
 const ElevatorCameraRig: React.FC<{
   scrollProgressRef: React.MutableRefObject<number>;
@@ -23,17 +22,17 @@ const ElevatorCameraRig: React.FC<{
 
   useFrame((_, delta) => {
     const p = THREE.MathUtils.clamp(scrollProgressRef.current, 0, 1);
-    const targetY = THREE.MathUtils.lerp(0.4, -18.5, p);
-    const targetZ = 7.4 - Math.sin(p * Math.PI) * 0.9;
-    const mouseOffsetX = pointerRef.current.x * 0.55;
-    const mouseOffsetY = pointerRef.current.y * 0.35;
+    const targetY = THREE.MathUtils.lerp(0.25, -18.5, p);
+    const targetZ = 7.6 - Math.sin(p * Math.PI) * 0.85;
+    const mouseOffsetX = pointerRef.current.x * 0.45;
+    const mouseOffsetY = pointerRef.current.y * 0.28;
 
     camera.position.x = THREE.MathUtils.damp(camera.position.x, mouseOffsetX, 4, delta);
     camera.position.y = THREE.MathUtils.damp(camera.position.y, targetY + mouseOffsetY, 5, delta);
     camera.position.z = THREE.MathUtils.damp(camera.position.z, targetZ, 4, delta);
 
-    targetLook.current.x = THREE.MathUtils.damp(targetLook.current.x, pointerRef.current.x * 0.2, 4, delta);
-    targetLook.current.y = THREE.MathUtils.damp(targetLook.current.y, targetY - 0.15, 5, delta);
+    targetLook.current.x = THREE.MathUtils.damp(targetLook.current.x, pointerRef.current.x * 0.16, 4, delta);
+    targetLook.current.y = THREE.MathUtils.damp(targetLook.current.y, targetY - 0.1, 5, delta);
     camera.lookAt(targetLook.current);
   });
 
@@ -41,8 +40,8 @@ const ElevatorCameraRig: React.FC<{
 };
 
 /**
- * Animation 2: Sculptural Obsidian & Glass Core Prism + Orbital Rings (Floor 01-02)
- * Responds to cursor gravity and gently morphs rotation/scale across elevator descent.
+ * Hollow Beveled Glass & Chrome Architectural Monolith (matching hero_3d_ui concept)
+ * Built from 12 chamfered structural beams + corner crystal blocks + internal amber/ice core + glassy orbital rings.
  */
 const CoreMonolith: React.FC<{
   scrollProgressRef: React.MutableRefObject<number>;
@@ -56,126 +55,200 @@ const CoreMonolith: React.FC<{
 
   const isCompact = viewport.width < 6.5;
 
+  // 12 structural beams forming an open hollow architectural cube frame
+  const beams = useMemo(() => {
+    const s = 0.88; // half-span
+    const len = s * 2 + 0.24;
+    const thick = 0.28;
+    const list: { pos: [number, number, number]; args: [number, number, number] }[] = [];
+
+    // 4 vertical pillars (Y)
+    for (const x of [-s, s]) {
+      for (const z of [-s, s]) {
+        list.push({ pos: [x, 0, z], args: [thick, len, thick] });
+      }
+    }
+    // 4 horizontal X beams
+    for (const y of [-s, s]) {
+      for (const z of [-s, s]) {
+        list.push({ pos: [0, y, z], args: [len, thick, thick] });
+      }
+    }
+    // 4 horizontal Z beams
+    for (const x of [-s, s]) {
+      for (const y of [-s, s]) {
+        list.push({ pos: [x, y, 0], args: [thick, thick, len] });
+      }
+    }
+    return list;
+  }, []);
+
+  // Ribbed crystal fins on side beams for refractive detail
+  const ribs = useMemo(() => {
+    return [-0.45, -0.25, -0.05, 0.15, 0.35, 0.55];
+  }, []);
+
   useFrame((state, delta) => {
     if (!groupRef.current) return;
     const t = state.clock.elapsedTime;
     const p = scrollProgressRef.current;
 
-    const baseX = isCompact ? 0 : 1.95;
-    const baseY = isCompact ? 1.85 : 0.15;
+    const baseX = isCompact ? 0 : 1.55;
+    const baseY = isCompact ? 1.82 : 0.12;
 
     groupRef.current.position.x = THREE.MathUtils.damp(
       groupRef.current.position.x,
-      baseX + pointerRef.current.x * 0.22,
+      baseX + pointerRef.current.x * 0.2,
       4,
       delta
     );
     groupRef.current.position.y = THREE.MathUtils.damp(
       groupRef.current.position.y,
-      baseY - p * 3.5 + pointerRef.current.y * 0.18,
+      baseY - p * 3.6 + pointerRef.current.y * 0.16,
       4,
       delta
     );
 
-    groupRef.current.rotation.y += delta * 0.22;
+    groupRef.current.rotation.y += delta * 0.18;
     groupRef.current.rotation.x = THREE.MathUtils.damp(
       groupRef.current.rotation.x,
-      0.35 + pointerRef.current.y * 0.25,
+      0.42 + pointerRef.current.y * 0.22,
+      4,
+      delta
+    );
+    groupRef.current.rotation.z = THREE.MathUtils.damp(
+      groupRef.current.rotation.z,
+      -0.2 + pointerRef.current.x * 0.12,
       4,
       delta
     );
 
     if (innerCoreRef.current) {
-      innerCoreRef.current.rotation.y -= delta * 0.45;
-      innerCoreRef.current.rotation.z = Math.sin(t * 0.6) * 0.25;
+      innerCoreRef.current.rotation.y -= delta * 0.35;
+      innerCoreRef.current.rotation.x = Math.sin(t * 0.5) * 0.3;
     }
-
-    if (ringARef.current) {
-      ringARef.current.rotation.z += delta * 0.3;
-    }
-    if (ringBRef.current) {
-      ringBRef.current.rotation.z -= delta * 0.24;
-    }
+    if (ringARef.current) ringARef.current.rotation.z += delta * 0.24;
+    if (ringBRef.current) ringBRef.current.rotation.z -= delta * 0.2;
   });
 
-  const scale = isCompact ? 0.48 : 1;
+  const scale = isCompact ? 0.46 : 0.92;
 
   return (
-    <group ref={groupRef} scale={scale} position={[1.95, 0.15, 0]}>
-      <Float speed={1.5} rotationIntensity={0.18} floatIntensity={0.4}>
-        {/* Outer Refracting Glass Cube */}
+    <group ref={groupRef} scale={scale} position={[1.55, 0.12, 0]}>
+      <Float speed={1.4} rotationIntensity={0.14} floatIntensity={0.3}>
+        {/* Hollow Architectural Glass & Brushed Chrome Cube Frame */}
+        {beams.map((beam, i) => (
+          <RoundedBox
+            key={i}
+            args={beam.args}
+            radius={0.04}
+            smoothness={4}
+            position={beam.pos}
+          >
+            <meshPhysicalMaterial
+              color={i % 3 === 0 ? '#cbd5e1' : '#e0f2fe'}
+              metalness={i % 3 === 0 ? 0.85 : 0.18}
+              roughness={i % 3 === 0 ? 0.14 : 0.06}
+              transmission={i % 3 === 0 ? 0 : 0.72}
+              ior={1.55}
+              thickness={0.8}
+              clearcoat={1}
+              clearcoatRoughness={0.05}
+              envMapIntensity={1.8}
+            />
+          </RoundedBox>
+        ))}
+
+        {/* Ribbed Glass Prism Details */}
+        {ribs.map((offset, idx) => (
+          <mesh key={idx} position={[0.92, offset, 0.75]}>
+            <boxGeometry args={[0.06, 0.05, 0.34]} />
+            <meshPhysicalMaterial
+              color="#bae6fd"
+              transmission={0.85}
+              roughness={0.05}
+              ior={1.6}
+              thickness={0.5}
+              envMapIntensity={2}
+            />
+          </mesh>
+        ))}
+
+        {/* Inner Refracting Glass Window Cube */}
         <mesh>
-          <boxGeometry args={[1.95, 1.95, 1.95]} />
+          <boxGeometry args={[1.38, 1.38, 1.38]} />
+          <meshPhysicalMaterial
+            color="#93c5fd"
+            transmission={0.92}
+            transparent
+            opacity={0.45}
+            roughness={0.04}
+            ior={1.48}
+            thickness={0.4}
+            envMapIntensity={1.5}
+          />
+        </mesh>
+
+        {/* Warm Amber & Obsidian Energy Core inside the hollow cube */}
+        <mesh ref={innerCoreRef}>
+          <octahedronGeometry args={[0.56, 0]} />
+          <meshStandardMaterial
+            color="#1e293b"
+            metalness={0.92}
+            roughness={0.14}
+            emissive="#f59e0b"
+            emissiveIntensity={1.1}
+            envMapIntensity={1.6}
+          />
+        </mesh>
+
+        {/* Internal Warm + Cool Core Lights */}
+        <pointLight position={[0.2, -0.2, 0.2]} intensity={3.2} distance={3.5} color="#f59e0b" />
+        <pointLight position={[-0.3, 0.4, 0.3]} intensity={2.4} distance={4} color="#38bdf8" />
+
+        {/* Tight Glassy Orbital Ring A (Ice Chrome) */}
+        <mesh ref={ringARef} rotation={[Math.PI / 3.1, 0.42, 0.1]}>
+          <torusGeometry args={[1.64, 0.022, 24, 120]} />
           <meshPhysicalMaterial
             color="#bae6fd"
-            transmission={0.86}
-            opacity={1}
-            transparent
+            metalness={0.55}
             roughness={0.08}
-            metalness={0.12}
-            ior={1.52}
-            thickness={1.4}
             clearcoat={1}
-            clearcoatRoughness={0.06}
+            emissive="#38bdf8"
+            emissiveIntensity={0.42}
+            envMapIntensity={2}
           />
         </mesh>
 
-        {/* Precision Wireframe Chamfer Cage */}
-        <mesh scale={1.03}>
-          <boxGeometry args={[1.95, 1.95, 1.95]} />
-          <meshBasicMaterial color="#38BDF8" wireframe transparent opacity={0.22} />
-        </mesh>
-
-        {/* Inner Obsidian / Amber Core */}
-        <mesh ref={innerCoreRef}>
-          <octahedronGeometry args={[0.88, 0]} />
-          <meshStandardMaterial
-            color="#0f172a"
-            metalness={0.92}
-            roughness={0.18}
-            emissive="#F59E0B"
-            emissiveIntensity={0.35}
+        {/* Tight Glassy Orbital Ring B (Subtle Platinum/Ice) */}
+        <mesh ref={ringBRef} rotation={[-Math.PI / 3.3, -0.45, 0.35]}>
+          <torusGeometry args={[1.76, 0.016, 24, 120]} />
+          <meshPhysicalMaterial
+            color="#e2e8f0"
+            metalness={0.75}
+            roughness={0.1}
+            clearcoat={1}
+            emissive="#7dd3fc"
+            emissiveIntensity={0.25}
+            envMapIntensity={2}
           />
         </mesh>
 
-        {/* Orbital Glass Ring A */}
-        <mesh ref={ringARef} rotation={[Math.PI / 3, 0.35, 0]}>
-          <torusGeometry args={[1.95, 0.025, 24, 96]} />
-          <meshStandardMaterial
-            color="#38BDF8"
-            metalness={0.85}
-            roughness={0.15}
-            emissive="#38BDF8"
-            emissiveIntensity={0.55}
-          />
-        </mesh>
-
-        {/* Orbital Amber Ring B */}
-        <mesh ref={ringBRef} rotation={[-Math.PI / 3.2, -0.4, 0.3]}>
-          <torusGeometry args={[2.22, 0.018, 24, 96]} />
-          <meshStandardMaterial
-            color="#F59E0B"
-            metalness={0.8}
-            roughness={0.2}
-            emissive="#F59E0B"
-            emissiveIntensity={0.4}
-          />
-        </mesh>
-
-        {/* Floating Satellite Micro-Prisms */}
+        {/* Floating Faceted Crystal Micro-Prisms */}
         {[
-          [1.8, 1.4, -0.6],
-          [-1.6, -1.35, 0.7],
-          [0.9, -1.75, 1.0],
+          [1.45, 1.35, -0.3],
+          [-1.35, -1.25, 0.45],
         ].map((pos, idx) => (
-          <mesh key={idx} position={pos as [number, number, number]} rotation={[idx, idx * 0.7, 0]}>
-            <octahedronGeometry args={[0.13, 0]} />
-            <meshStandardMaterial
+          <mesh key={idx} position={pos as [number, number, number]} rotation={[0.6, 0.8, idx]}>
+            <octahedronGeometry args={[0.14, 0]} />
+            <meshPhysicalMaterial
               color="#e0f2fe"
-              metalness={0.9}
-              roughness={0.1}
-              emissive={idx === 1 ? '#F59E0B' : '#38BDF8'}
-              emissiveIntensity={0.5}
+              transmission={0.82}
+              roughness={0.05}
+              metalness={0.2}
+              ior={1.65}
+              clearcoat={1}
+              envMapIntensity={2.2}
             />
           </mesh>
         ))}
@@ -186,7 +259,6 @@ const CoreMonolith: React.FC<{
 
 /**
  * Floor 03: Interactive 3D Modular Tech Cluster
- * Six orbital capability nodes synced with the active Foundry cluster index.
  */
 const TechClusterMesh: React.FC<{ activeClusterIndex: number }> = ({ activeClusterIndex }) => {
   const clusterRef = useRef<THREE.Group>(null);
@@ -196,7 +268,7 @@ const TechClusterMesh: React.FC<{ activeClusterIndex: number }> = ({ activeClust
   const nodePositions = useMemo(() => {
     return Array.from({ length: 6 }).map((_, i) => {
       const angle = (i / 6) * Math.PI * 2;
-      return [Math.cos(angle) * 1.9, Math.sin(angle * 2) * 0.55, Math.sin(angle) * 1.9] as [
+      return [Math.cos(angle) * 1.75, Math.sin(angle * 2) * 0.45, Math.sin(angle) * 1.75] as [
         number,
         number,
         number,
@@ -206,39 +278,41 @@ const TechClusterMesh: React.FC<{ activeClusterIndex: number }> = ({ activeClust
 
   useFrame((_, delta) => {
     if (!clusterRef.current) return;
-    clusterRef.current.rotation.y += delta * 0.18;
+    clusterRef.current.rotation.y += delta * 0.16;
   });
 
   return (
     <group
       ref={clusterRef}
-      position={[isCompact ? 0 : -2.25, -8.8, -0.8]}
-      scale={isCompact ? 0.65 : 0.9}
+      position={[isCompact ? 0 : -2.35, -9.0, -0.8]}
+      scale={isCompact ? 0.58 : 0.85}
     >
-      <Float speed={1.2} floatIntensity={0.3}>
-        {/* Central Foundry Lattice */}
+      <Float speed={1.2} floatIntensity={0.25}>
         <mesh>
-          <icosahedronGeometry args={[0.92, 1]} />
+          <icosahedronGeometry args={[0.85, 1]} />
           <meshStandardMaterial
-            color="#0b1220"
+            color="#0f172a"
+            metalness={0.85}
+            roughness={0.18}
             wireframe
             emissive="#38BDF8"
-            emissiveIntensity={0.45}
+            emissiveIntensity={0.55}
           />
         </mesh>
 
-        {/* Orbital Capability Satellites */}
         {nodePositions.map((pos, idx) => {
           const isSelected = idx === activeClusterIndex;
           return (
-            <mesh key={idx} position={pos} scale={isSelected ? 1.55 : 0.9}>
+            <mesh key={idx} position={pos} scale={isSelected ? 1.5 : 0.9}>
               <dodecahedronGeometry args={[0.2, 0]} />
-              <meshStandardMaterial
-                color={isSelected ? '#F59E0B' : '#38BDF8'}
-                metalness={0.75}
-                roughness={0.2}
+              <meshPhysicalMaterial
+                color={isSelected ? '#F59E0B' : '#bae6fd'}
+                metalness={0.7}
+                roughness={0.12}
+                clearcoat={1}
                 emissive={isSelected ? '#F59E0B' : '#38BDF8'}
                 emissiveIntensity={isSelected ? 1.1 : 0.35}
+                envMapIntensity={1.8}
               />
             </mesh>
           );
@@ -249,46 +323,44 @@ const TechClusterMesh: React.FC<{ activeClusterIndex: number }> = ({ activeClust
 };
 
 /**
- * Floor 04-05: Spatial Horizon Grid & Pulsing Signal Beacon
+ * Floor 04-05: Perspective Grid Floor & Signal Beacon
  */
 const SignalBeaconAndGrid: React.FC = () => {
   const beaconRef = useRef<THREE.Mesh>(null);
 
   useFrame((state, delta) => {
     if (!beaconRef.current) return;
-    beaconRef.current.rotation.y += delta * 0.35;
-    const pulse = 1 + Math.sin(state.clock.elapsedTime * 2) * 0.06;
+    beaconRef.current.rotation.y += delta * 0.32;
+    const pulse = 1 + Math.sin(state.clock.elapsedTime * 2) * 0.05;
     beaconRef.current.scale.setScalar(pulse);
   });
 
   return (
-    <group position={[0, -14.5, -1.5]}>
-      {/* Perspective Floor Grid */}
-      <gridHelper args={[44, 44, '#1e293b', '#0f172a']} position={[0, -4.8, 0]} />
+    <group position={[0, -14.2, -1.5]}>
+      {/* Floor 04 Architectural Perspective Grid */}
+      <gridHelper args={[48, 36, '#1e3a5f', '#0d1524']} position={[0, -1.4, 0]} />
+      {/* Floor 05 Horizon Grid */}
+      <gridHelper args={[44, 36, '#1e293b', '#0b101b']} position={[0, -5.0, 0]} />
 
-      {/* Floor 05 Signal Beacon Core */}
-      <group position={[2.4, -4.2, -0.5]}>
+      <group position={[2.2, -4.3, -0.5]}>
         <mesh ref={beaconRef}>
-          <icosahedronGeometry args={[1.05, 2]} />
+          <icosahedronGeometry args={[0.95, 2]} />
           <meshStandardMaterial
             color="#0f172a"
             wireframe
             emissive="#10B981"
-            emissiveIntensity={0.65}
+            emissiveIntensity={0.7}
           />
         </mesh>
         <mesh rotation={[Math.PI / 2.3, 0, 0]}>
-          <torusGeometry args={[1.65, 0.02, 16, 80]} />
-          <meshStandardMaterial color="#F59E0B" emissive="#F59E0B" emissiveIntensity={0.6} />
+          <torusGeometry args={[1.45, 0.018, 16, 80]} />
+          <meshStandardMaterial color="#F59E0B" emissive="#F59E0B" emissiveIntensity={0.65} />
         </mesh>
       </group>
     </group>
   );
 };
 
-/**
- * Dynamic Ambient Lighting tuned to active Elevator Floor
- */
 const FloorLights: React.FC<{ activeFloor: FloorId }> = ({ activeFloor }) => {
   const keyLightRef = useRef<THREE.PointLight>(null);
 
@@ -306,10 +378,10 @@ const FloorLights: React.FC<{ activeFloor: FloorId }> = ({ activeFloor }) => {
 
   return (
     <>
-      <ambientLight intensity={0.45} />
-      <directionalLight position={[5, 8, 6]} intensity={1.4} color="#e0f2fe" />
-      <pointLight ref={keyLightRef} position={[3, 2, 4]} intensity={4.5} distance={22} color="#38BDF8" />
-      <pointLight position={[-4, -6, 3]} intensity={2.4} distance={20} color="#F59E0B" />
+      <ambientLight intensity={0.35} />
+      <directionalLight position={[5, 8, 6]} intensity={1.8} color="#e0f2fe" />
+      <directionalLight position={[-6, -4, 4]} intensity={0.8} color="#fde68a" />
+      <pointLight ref={keyLightRef} position={[3, 2, 4]} intensity={4} distance={24} color="#38BDF8" />
     </>
   );
 };
@@ -369,17 +441,17 @@ export const ObsidianWorldCanvas: React.FC<ObsidianWorldCanvasProps> = ({
   return (
     <WebGLErrorBoundary fallback={cssFallback}>
       <div className="fixed inset-0 z-0 pointer-events-none">
-        {/* Atmospheric backdrop glow */}
+        {/* Radial atmospheric haze matching hero_3d_ui */}
         <div
           className="absolute inset-0"
           style={{
             background:
-              'radial-gradient(circle at 72% 35%, rgba(56, 189, 248, 0.09), transparent 45%), radial-gradient(circle at 22% 75%, rgba(245, 158, 11, 0.06), transparent 45%), #050508',
+              'radial-gradient(circle at 66% 48%, rgba(56, 189, 248, 0.14), transparent 36%), radial-gradient(circle at 68% 52%, rgba(245, 158, 11, 0.08), transparent 24%), #050508',
           }}
         />
         <Canvas
           dpr={[1, 1.75]}
-          camera={{ position: [0, 0.4, 7.4], fov: 46, near: 0.1, far: 60 }}
+          camera={{ position: [0, 0.25, 7.6], fov: 44, near: 0.1, far: 60 }}
           gl={{ antialias: true, alpha: true, powerPreference: 'high-performance' }}
           onCreated={({ gl }) => {
             gl.domElement.addEventListener('webglcontextlost', (event) => {
@@ -388,19 +460,56 @@ export const ObsidianWorldCanvas: React.FC<ObsidianWorldCanvasProps> = ({
             });
           }}
         >
-          <fog attach="fog" args={['#050508', 9, 28]} />
+          <fog attach="fog" args={['#050508', 10, 30]} />
+
+          {/* Procedural Studio HDRI Environment for crisp glass & chrome specular highlights */}
+          <Environment resolution={256}>
+            <group rotation={[-Math.PI / 3, 0, 1]}>
+              <Lightformer
+                form="rect"
+                intensity={3.2}
+                color="#e0f2fe"
+                position={[0, 5, -4]}
+                scale={[10, 3, 1]}
+              />
+              <Lightformer
+                form="rect"
+                intensity={2.4}
+                color="#38bdf8"
+                position={[-6, 2, 2]}
+                scale={[6, 4, 1]}
+                target={[0, 0, 0]}
+              />
+              <Lightformer
+                form="rect"
+                intensity={2.2}
+                color="#f59e0b"
+                position={[6, -3, 2]}
+                scale={[5, 3, 1]}
+                target={[0, 0, 0]}
+              />
+              <Lightformer
+                form="ring"
+                intensity={1.5}
+                color="#ffffff"
+                position={[0, 0, 6]}
+                scale={4}
+              />
+            </group>
+          </Environment>
+
           <FloorLights activeFloor={activeFloor} />
           <ElevatorCameraRig scrollProgressRef={scrollProgressRef} pointerRef={pointerRef} />
           <CoreMonolith scrollProgressRef={scrollProgressRef} pointerRef={pointerRef} />
           <TechClusterMesh activeClusterIndex={activeClusterIndex} />
           <SignalBeaconAndGrid />
           <Sparkles
-            count={65}
+            count={55}
             scale={[18, 28, 10]}
             position={[0, -9, -2]}
-            size={1.6}
-            speed={0.25}
-            opacity={0.45}
+            size={1.4}
+            speed={0.22}
+            opacity={0.4}
             color="#bae6fd"
           />
         </Canvas>

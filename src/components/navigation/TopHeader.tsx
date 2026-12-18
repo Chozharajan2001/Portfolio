@@ -1,5 +1,5 @@
 import React from 'react';
-import { Search } from 'lucide-react';
+import { Hexagon, Search } from 'lucide-react';
 import { FLOORS, FloorId } from '../../data/portfolioData';
 
 interface TopHeaderProps {
@@ -15,23 +15,24 @@ export const TopHeader: React.FC<TopHeaderProps> = ({
 }) => {
   return (
     <header className="fixed top-4 left-1/2 -translate-x-1/2 z-40 w-[calc(100%-1.5rem)] max-w-6xl">
-      <div className="obsidian-glass rounded-2xl px-4 sm:px-5 py-2.5 flex items-center justify-between gap-4">
-        {/* Monogram */}
+      <div className="obsidian-glass rounded-2xl px-4 sm:px-6 py-2.5 flex items-center justify-between gap-4">
+        {/* Hexagon CM Monogram */}
         <button
           type="button"
           onClick={() => onSelectFloor('arrival')}
           className="flex items-center gap-2.5 group"
         >
-          <span className="w-8 h-8 rounded-lg bg-sky-400/10 border border-sky-400/35 flex items-center justify-center font-mono text-xs font-semibold text-sky-300 group-hover:border-sky-300 transition-colors">
-            CM
+          <span className="relative w-7 h-7 flex items-center justify-center text-sky-300">
+            <Hexagon className="w-7 h-7 stroke-[1.6]" />
+            <span className="absolute w-1.5 h-1.5 rounded-full bg-sky-300" />
           </span>
-          <span className="hidden sm:inline font-display text-sm font-semibold tracking-tight text-slate-100">
-            CHOZHARAJAN
+          <span className="font-display text-sm font-semibold tracking-wider text-slate-100">
+            CM
           </span>
         </button>
 
-        {/* Minimal Desktop Links */}
-        <nav aria-label="Primary Navigation" className="hidden md:flex items-center gap-1">
+        {/* Minimal Centered Floor Links */}
+        <nav aria-label="Primary Navigation" className="hidden md:flex items-center gap-6">
           {FLOORS.map((floor) => {
             const isActive = floor.id === activeFloor;
             return (
@@ -39,37 +40,35 @@ export const TopHeader: React.FC<TopHeaderProps> = ({
                 key={floor.id}
                 type="button"
                 onClick={() => onSelectFloor(floor.id)}
-                className={`px-3 py-1.5 rounded-lg text-xs font-medium tracking-wide transition-all ${
-                  isActive
-                    ? 'text-sky-300 bg-sky-400/10 border border-sky-400/30'
-                    : 'text-slate-400 hover:text-slate-100 border border-transparent'
+                className={`relative py-1 font-mono text-[11px] uppercase tracking-[0.16em] transition-colors ${
+                  isActive ? 'text-slate-50 font-semibold' : 'text-slate-400 hover:text-slate-200'
                 }`}
               >
-                <span className="font-mono text-[10px] text-slate-500 mr-1.5">{floor.index}</span>
                 {floor.label}
+                {isActive && (
+                  <span className="absolute left-0 right-0 -bottom-1 h-px bg-gradient-to-r from-transparent via-sky-400 to-transparent" />
+                )}
               </button>
             );
           })}
         </nav>
 
-        {/* Right Controls: Live Availability + CMD+K */}
-        <div className="flex items-center gap-2.5">
-          <div className="hidden sm:flex items-center gap-2 px-2.5 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/25">
-            <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-signal-dot" />
-            <span className="font-mono text-[10px] tracking-wider text-emerald-300 uppercase">
-              Available
-            </span>
-          </div>
-
+        {/* Right: CMD+K Pill + Timezone Readout */}
+        <div className="flex items-center gap-3">
           <button
             type="button"
             onClick={onOpenCommand}
-            className="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-mono text-slate-300 transition-colors"
+            className="flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/[0.04] hover:bg-white/[0.09] border border-white/15 text-[11px] font-mono text-slate-200 transition-colors"
             aria-label="Open command palette"
           >
-            <Search className="w-3.5 h-3.5 text-sky-400" />
-            <span className="hidden sm:inline">CMD+K</span>
+            <Search className="w-3.5 h-3.5 text-slate-300" />
+            <span className="hidden sm:inline tracking-wider">CMD+K</span>
           </button>
+
+          <div className="hidden sm:flex items-center gap-1.5 font-mono text-[11px] tracking-wider text-slate-400">
+            <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-signal-dot" />
+            <span>UTC+5:30</span>
+          </div>
         </div>
       </div>
     </header>
