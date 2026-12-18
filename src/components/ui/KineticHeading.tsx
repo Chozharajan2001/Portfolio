@@ -32,7 +32,10 @@ export const KineticHeading: React.FC<KineticHeadingProps> = ({
       {words.map((word, idx) => {
         const isAccent = accentWord && word.toLowerCase().includes(accentWord.toLowerCase());
         return (
-          <span key={`${word}-${idx}`} className="inline-block overflow-hidden mr-[0.26em] last:mr-0 align-bottom">
+          <span
+            key={`${word}-${idx}`}
+            className="inline-block overflow-hidden pb-[0.12em] -mb-[0.12em] mr-[0.26em] last:mr-0 align-bottom"
+          >
             <motion.span
               variants={{
                 hidden: { y: '108%', opacity: 0 },

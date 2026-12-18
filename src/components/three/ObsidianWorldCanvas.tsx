@@ -348,7 +348,7 @@ const TechClusterMesh: React.FC<{
   });
 
   return (
-    <group ref={clusterRef} position={[-2.25, -10.1, -0.4]} scale={0.001}>
+    <group ref={clusterRef} position={[-2.78, -9.25, -0.4]} scale={0.001}>
       <Float speed={1.2} floatIntensity={0.2}>
         <mesh>
           <icosahedronGeometry args={[0.78, 1]} />

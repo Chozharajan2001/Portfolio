@@ -168,7 +168,7 @@ export const ProjectPreviewGraphic: React.FC<ProjectPreviewGraphicProps> = ({ ty
             ].map((item) => (
               <div
                 key={item.t}
-                className="rounded-lg border border-emerald-400/30 bg-emerald-400/10 p-2 text-center"
+                className="rounded-lg border border-emerald-400/30 bg-emerald-400/10 px-1.5 py-2 text-center"
               >
                 <div className="text-[11px] font-semibold text-emerald-200">{item.t}</div>
                 <div className="text-[9px] font-mono text-slate-300 mt-0.5">{item.s}</div>
