@@ -193,7 +193,7 @@ export const SignalFloor: React.FC<SignalFloorProps> = ({ onSelectFloor }) => {
                   required
                   value={formData.subject}
                   onChange={(e) => setFormData((p) => ({ ...p, subject: e.target.value }))}
-                  placeholder="Full Stack Role / Architecture Consulting"
+                  placeholder="Project or Full Stack Role Inquiry"
                   className="w-full px-4 py-3 rounded-xl bg-white/[0.04] border border-white/10 text-sm text-slate-100 placeholder-slate-500 focus:border-sky-400/60 focus:outline-none transition-colors"
                 />
               </label>
