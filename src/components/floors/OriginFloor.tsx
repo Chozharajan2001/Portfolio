@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
-import { motion } from 'framer-motion';
-import { Briefcase, GraduationCap, ArrowRight, CheckCircle2 } from 'lucide-react';
+import { motion, AnimatePresence } from 'framer-motion';
+import { Briefcase, GraduationCap, ArrowRight, CheckCircle2, ShieldCheck } from 'lucide-react';
 import {
   ABOUT_PILLARS,
   EDUCATION,
@@ -44,21 +44,24 @@ export const OriginFloor: React.FC<OriginFloorProps> = ({ onSelectFloor }) => {
           </p>
         </motion.div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
           {/* Left Identity Dossier */}
           <SpatialCard className="lg:col-span-4 p-6 flex flex-col justify-between gap-6">
             <div className="space-y-5">
               <div className="flex items-center gap-4">
-                <div className="relative w-20 h-20 rounded-2xl overflow-hidden border border-sky-400/35 shrink-0 bg-slate-900">
+                <div className="relative w-20 h-20 rounded-2xl overflow-hidden border border-sky-400/40 shrink-0 bg-slate-900 group">
                   <img
                     src={newProfileImg}
                     alt="CHOZHARAJAN M — Full Stack Engineer"
-                    className="w-full h-full object-cover"
+                    className="w-full h-full object-cover grayscale-[20%] group-hover:grayscale-0 group-hover:scale-105 transition-all duration-500"
                     onError={(e) => {
                       const target = e.target as HTMLImageElement;
                       target.style.display = 'none';
                     }}
                   />
+                  <span className="absolute bottom-1 right-1 px-1 py-0.5 rounded bg-black/75 font-mono text-[8px] text-sky-300 border border-white/10">
+                    CM
+                  </span>
                 </div>
                 <div>
                   <h3 className="font-display text-lg font-bold text-slate-100">CHOZHARAJAN M</h3>
@@ -67,18 +70,30 @@ export const OriginFloor: React.FC<OriginFloorProps> = ({ onSelectFloor }) => {
                 </div>
               </div>
 
-              {/* Real Impact Counters (replacing synthetic 95% bars) */}
+              {/* 4 Production Impact Counters */}
               <div className="grid grid-cols-2 gap-3">
                 <div className="rounded-xl bg-white/[0.03] border border-white/10 p-3">
                   <div className="font-display text-2xl font-bold text-sky-300">2+ Yrs</div>
                   <div className="font-mono text-[10px] text-slate-400 uppercase mt-0.5">
-                    Enterprise Dev
+                    Production Dev
                   </div>
                 </div>
                 <div className="rounded-xl bg-white/[0.03] border border-white/10 p-3">
                   <div className="font-display text-2xl font-bold text-amber-300">100%</div>
                   <div className="font-mono text-[10px] text-slate-400 uppercase mt-0.5">
                     ZATCA First Pass
+                  </div>
+                </div>
+                <div className="rounded-xl bg-white/[0.03] border border-white/10 p-3">
+                  <div className="font-display text-2xl font-bold text-emerald-300">7+</div>
+                  <div className="font-mono text-[10px] text-slate-400 uppercase mt-0.5">
+                    Live Systems
+                  </div>
+                </div>
+                <div className="rounded-xl bg-white/[0.03] border border-white/10 p-3">
+                  <div className="font-display text-2xl font-bold text-slate-100">Zero</div>
+                  <div className="font-mono text-[10px] text-slate-400 uppercase mt-0.5">
+                    Penalty Rollouts
                   </div>
                 </div>
               </div>
@@ -109,8 +124,7 @@ export const OriginFloor: React.FC<OriginFloorProps> = ({ onSelectFloor }) => {
           </SpatialCard>
 
           {/* Right Column: Experience Timeline + Engineering Pillars */}
-          <div className="lg:col-span-8 space-y-6">
-            {/* Dedicated Experience Card */}
+          <div className="lg:col-span-8 space-y-6 flex flex-col justify-between">
             {EXPERIENCE.map((exp) => (
               <SpatialCard key={exp.company} className="p-6 sm:p-7 space-y-4">
                 <div className="flex flex-wrap items-start justify-between gap-3 border-b border-white/10 pb-4">
@@ -120,7 +134,13 @@ export const OriginFloor: React.FC<OriginFloorProps> = ({ onSelectFloor }) => {
                     </div>
                     <div>
                       <h3 className="font-display text-xl font-bold text-slate-50">{exp.role}</h3>
-                      <div className="text-sm text-sky-300 font-medium">{exp.company}</div>
+                      <div className="flex items-center gap-2 text-sm text-sky-300 font-medium">
+                        <span>{exp.company}</span>
+                        <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-emerald-400/10 border border-emerald-400/25 font-mono text-[10px] text-emerald-300">
+                          <ShieldCheck className="w-3 h-3" />
+                          LEAD
+                        </span>
+                      </div>
                     </div>
                   </div>
                   <div className="text-right font-mono text-xs text-slate-400">
@@ -145,7 +165,7 @@ export const OriginFloor: React.FC<OriginFloorProps> = ({ onSelectFloor }) => {
               </SpatialCard>
             ))}
 
-            {/* Engineering Approach Switcher */}
+            {/* Animated Engineering Approach Switcher */}
             <SpatialCard className="p-6 space-y-4">
               <div className="flex flex-wrap gap-2">
                 {ABOUT_PILLARS.map((tab) => {
@@ -167,14 +187,23 @@ export const OriginFloor: React.FC<OriginFloorProps> = ({ onSelectFloor }) => {
                 })}
               </div>
 
-              <div className="space-y-2">
-                <h4 className="font-display text-lg font-semibold text-slate-100">
-                  {currentPillar.heading}
-                </h4>
-                <p className="text-sm sm:text-base text-slate-300 leading-relaxed">
-                  {currentPillar.body}
-                </p>
-              </div>
+              <AnimatePresence mode="wait">
+                <motion.div
+                  key={currentPillar.id}
+                  initial={{ opacity: 0, y: 8 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -8 }}
+                  transition={{ duration: 0.2 }}
+                  className="space-y-2"
+                >
+                  <h4 className="font-display text-lg font-semibold text-slate-100">
+                    {currentPillar.heading}
+                  </h4>
+                  <p className="text-sm sm:text-base text-slate-300 leading-relaxed">
+                    {currentPillar.body}
+                  </p>
+                </motion.div>
+              </AnimatePresence>
             </SpatialCard>
           </div>
         </div>

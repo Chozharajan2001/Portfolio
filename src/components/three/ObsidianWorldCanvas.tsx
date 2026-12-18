@@ -12,27 +12,30 @@ interface ObsidianWorldCanvasProps {
 
 /**
  * Smooth Elevator Camera Flight Rig
+ * Adjusts vertical elevator depth, subtle FOV/Z framing per floor, and cursor parallax.
  */
 const ElevatorCameraRig: React.FC<{
   scrollProgressRef: React.MutableRefObject<number>;
   pointerRef: React.MutableRefObject<{ x: number; y: number }>;
-}> = ({ scrollProgressRef, pointerRef }) => {
+  activeFloor: FloorId;
+}> = ({ scrollProgressRef, pointerRef, activeFloor }) => {
   const { camera } = useThree();
   const targetLook = useRef(new THREE.Vector3(0, 0, 0));
 
   useFrame((_, delta) => {
     const p = THREE.MathUtils.clamp(scrollProgressRef.current, 0, 1);
-    const targetY = THREE.MathUtils.lerp(0.25, -18.5, p);
-    const targetZ = 7.6 - Math.sin(p * Math.PI) * 0.85;
-    const mouseOffsetX = pointerRef.current.x * 0.45;
-    const mouseOffsetY = pointerRef.current.y * 0.28;
+    const targetY = THREE.MathUtils.lerp(0.25, -19.2, p);
+    const floorZOffset = activeFloor === 'works' ? 8.3 : activeFloor === 'foundry' ? 7.9 : 7.6;
+    const targetZ = floorZOffset - Math.sin(p * Math.PI) * 0.45;
+    const mouseOffsetX = pointerRef.current.x * 0.42;
+    const mouseOffsetY = pointerRef.current.y * 0.25;
 
     camera.position.x = THREE.MathUtils.damp(camera.position.x, mouseOffsetX, 4, delta);
     camera.position.y = THREE.MathUtils.damp(camera.position.y, targetY + mouseOffsetY, 5, delta);
     camera.position.z = THREE.MathUtils.damp(camera.position.z, targetZ, 4, delta);
 
     targetLook.current.x = THREE.MathUtils.damp(targetLook.current.x, pointerRef.current.x * 0.16, 4, delta);
-    targetLook.current.y = THREE.MathUtils.damp(targetLook.current.y, targetY - 0.1, 5, delta);
+    targetLook.current.y = THREE.MathUtils.damp(targetLook.current.y, targetY - 0.12, 5, delta);
     camera.lookAt(targetLook.current);
   });
 
@@ -40,8 +43,7 @@ const ElevatorCameraRig: React.FC<{
 };
 
 /**
- * Hollow Beveled Glass & Chrome Architectural Monolith (matching hero_3d_ui concept)
- * Built from 12 chamfered structural beams + corner crystal blocks + internal amber/ice core + glassy orbital rings.
+ * Hollow Beveled Glass & Chrome Architectural Monolith (Floor 01-02)
  */
 const CoreMonolith: React.FC<{
   scrollProgressRef: React.MutableRefObject<number>;
@@ -55,26 +57,22 @@ const CoreMonolith: React.FC<{
 
   const isCompact = viewport.width < 6.5;
 
-  // 12 structural beams forming an open hollow architectural cube frame
   const beams = useMemo(() => {
-    const s = 0.88; // half-span
+    const s = 0.88;
     const len = s * 2 + 0.24;
     const thick = 0.28;
     const list: { pos: [number, number, number]; args: [number, number, number] }[] = [];
 
-    // 4 vertical pillars (Y)
     for (const x of [-s, s]) {
       for (const z of [-s, s]) {
         list.push({ pos: [x, 0, z], args: [thick, len, thick] });
       }
     }
-    // 4 horizontal X beams
     for (const y of [-s, s]) {
       for (const z of [-s, s]) {
         list.push({ pos: [0, y, z], args: [len, thick, thick] });
       }
     }
-    // 4 horizontal Z beams
     for (const x of [-s, s]) {
       for (const y of [-s, s]) {
         list.push({ pos: [x, y, 0], args: [thick, thick, len] });
@@ -83,10 +81,7 @@ const CoreMonolith: React.FC<{
     return list;
   }, []);
 
-  // Ribbed crystal fins on side beams for refractive detail
-  const ribs = useMemo(() => {
-    return [-0.45, -0.25, -0.05, 0.15, 0.35, 0.55];
-  }, []);
+  const ribs = useMemo(() => [-0.45, -0.25, -0.05, 0.15, 0.35, 0.55], []);
 
   useFrame((state, delta) => {
     if (!groupRef.current) return;
@@ -99,13 +94,13 @@ const CoreMonolith: React.FC<{
     groupRef.current.position.x = THREE.MathUtils.damp(
       groupRef.current.position.x,
       baseX + pointerRef.current.x * 0.2,
-      4,
+      6,
       delta
     );
     groupRef.current.position.y = THREE.MathUtils.damp(
       groupRef.current.position.y,
-      baseY - p * 3.6 + pointerRef.current.y * 0.16,
-      4,
+      baseY - p * 3.2 + pointerRef.current.y * 0.16,
+      5,
       delta
     );
 
@@ -136,7 +131,6 @@ const CoreMonolith: React.FC<{
   return (
     <group ref={groupRef} scale={scale} position={[1.55, 0.12, 0]}>
       <Float speed={1.4} rotationIntensity={0.14} floatIntensity={0.3}>
-        {/* Hollow Architectural Glass & Brushed Chrome Cube Frame */}
         {beams.map((beam, i) => (
           <RoundedBox
             key={i}
@@ -159,7 +153,6 @@ const CoreMonolith: React.FC<{
           </RoundedBox>
         ))}
 
-        {/* Ribbed Glass Prism Details */}
         {ribs.map((offset, idx) => (
           <mesh key={idx} position={[0.92, offset, 0.75]}>
             <boxGeometry args={[0.06, 0.05, 0.34]} />
@@ -174,7 +167,6 @@ const CoreMonolith: React.FC<{
           </mesh>
         ))}
 
-        {/* Inner Refracting Glass Window Cube */}
         <mesh>
           <boxGeometry args={[1.38, 1.38, 1.38]} />
           <meshPhysicalMaterial
@@ -189,7 +181,6 @@ const CoreMonolith: React.FC<{
           />
         </mesh>
 
-        {/* Warm Amber & Obsidian Energy Core inside the hollow cube */}
         <mesh ref={innerCoreRef}>
           <octahedronGeometry args={[0.56, 0]} />
           <meshStandardMaterial
@@ -202,11 +193,9 @@ const CoreMonolith: React.FC<{
           />
         </mesh>
 
-        {/* Internal Warm + Cool Core Lights */}
         <pointLight position={[0.2, -0.2, 0.2]} intensity={3.2} distance={3.5} color="#f59e0b" />
         <pointLight position={[-0.3, 0.4, 0.3]} intensity={2.4} distance={4} color="#38bdf8" />
 
-        {/* Tight Glassy Orbital Ring A (Ice Chrome) */}
         <mesh ref={ringARef} rotation={[Math.PI / 3.1, 0.42, 0.1]}>
           <torusGeometry args={[1.64, 0.022, 24, 120]} />
           <meshPhysicalMaterial
@@ -220,7 +209,6 @@ const CoreMonolith: React.FC<{
           />
         </mesh>
 
-        {/* Tight Glassy Orbital Ring B (Subtle Platinum/Ice) */}
         <mesh ref={ringBRef} rotation={[-Math.PI / 3.3, -0.45, 0.35]}>
           <torusGeometry args={[1.76, 0.016, 24, 120]} />
           <meshPhysicalMaterial
@@ -234,7 +222,6 @@ const CoreMonolith: React.FC<{
           />
         </mesh>
 
-        {/* Floating Faceted Crystal Micro-Prisms */}
         {[
           [1.45, 1.35, -0.3],
           [-1.35, -1.25, 0.45],
@@ -259,8 +246,13 @@ const CoreMonolith: React.FC<{
 
 /**
  * Floor 03: Interactive 3D Modular Tech Cluster
+ * Positioned cleanly in Floor 03 space and smoothly scales down when descending to Floor 04 Works
+ * so it never peeks behind the "04 / SELECTED WORKS" heading.
  */
-const TechClusterMesh: React.FC<{ activeClusterIndex: number }> = ({ activeClusterIndex }) => {
+const TechClusterMesh: React.FC<{
+  activeClusterIndex: number;
+  activeFloor: FloorId;
+}> = ({ activeClusterIndex, activeFloor }) => {
   const clusterRef = useRef<THREE.Group>(null);
   const { viewport } = useThree();
   const isCompact = viewport.width < 6.5;
@@ -268,7 +260,7 @@ const TechClusterMesh: React.FC<{ activeClusterIndex: number }> = ({ activeClust
   const nodePositions = useMemo(() => {
     return Array.from({ length: 6 }).map((_, i) => {
       const angle = (i / 6) * Math.PI * 2;
-      return [Math.cos(angle) * 1.75, Math.sin(angle * 2) * 0.45, Math.sin(angle) * 1.75] as [
+      return [Math.cos(angle) * 1.65, Math.sin(angle * 2) * 0.4, Math.sin(angle) * 1.65] as [
         number,
         number,
         number,
@@ -279,17 +271,25 @@ const TechClusterMesh: React.FC<{ activeClusterIndex: number }> = ({ activeClust
   useFrame((_, delta) => {
     if (!clusterRef.current) return;
     clusterRef.current.rotation.y += delta * 0.16;
+
+    const baseScale = isCompact ? 0.54 : 0.82;
+    const hideForLowerFloors = activeFloor === 'works' || activeFloor === 'signal' ? 0.001 : baseScale;
+    const nextScale = THREE.MathUtils.damp(clusterRef.current.scale.x, hideForLowerFloors, 6, delta);
+    clusterRef.current.scale.setScalar(nextScale);
+
+    const targetX = isCompact ? 0 : -2.45;
+    clusterRef.current.position.x = THREE.MathUtils.damp(clusterRef.current.position.x, targetX, 6, delta);
   });
 
   return (
     <group
       ref={clusterRef}
-      position={[isCompact ? 0 : -2.35, -9.0, -0.8]}
-      scale={isCompact ? 0.58 : 0.85}
+      position={[isCompact ? 0 : -2.45, -7.85, -1.0]}
+      scale={isCompact ? 0.54 : 0.82}
     >
-      <Float speed={1.2} floatIntensity={0.25}>
+      <Float speed={1.2} floatIntensity={0.22}>
         <mesh>
-          <icosahedronGeometry args={[0.85, 1]} />
+          <icosahedronGeometry args={[0.82, 1]} />
           <meshStandardMaterial
             color="#0f172a"
             metalness={0.85}
@@ -300,10 +300,16 @@ const TechClusterMesh: React.FC<{ activeClusterIndex: number }> = ({ activeClust
           />
         </mesh>
 
+        {/* Orbital Ring around Tech Cluster */}
+        <mesh rotation={[Math.PI / 2.2, 0.2, 0]}>
+          <torusGeometry args={[1.65, 0.012, 16, 96]} />
+          <meshStandardMaterial color="#38BDF8" transparent opacity={0.35} emissive="#38BDF8" emissiveIntensity={0.3} />
+        </mesh>
+
         {nodePositions.map((pos, idx) => {
           const isSelected = idx === activeClusterIndex;
           return (
-            <mesh key={idx} position={pos} scale={isSelected ? 1.5 : 0.9}>
+            <mesh key={idx} position={pos} scale={isSelected ? 1.5 : 0.88}>
               <dodecahedronGeometry args={[0.2, 0]} />
               <meshPhysicalMaterial
                 color={isSelected ? '#F59E0B' : '#bae6fd'}
@@ -336,13 +342,13 @@ const SignalBeaconAndGrid: React.FC = () => {
   });
 
   return (
-    <group position={[0, -14.2, -1.5]}>
+    <group position={[0, -14.8, -1.5]}>
       {/* Floor 04 Architectural Perspective Grid */}
-      <gridHelper args={[48, 36, '#1e3a5f', '#0d1524']} position={[0, -1.4, 0]} />
+      <gridHelper args={[52, 40, '#1e3a5f', '#0d1524']} position={[0, -1.2, 0]} />
       {/* Floor 05 Horizon Grid */}
-      <gridHelper args={[44, 36, '#1e293b', '#0b101b']} position={[0, -5.0, 0]} />
+      <gridHelper args={[48, 38, '#1e293b', '#0b101b']} position={[0, -5.2, 0]} />
 
-      <group position={[2.2, -4.3, -0.5]}>
+      <group position={[2.2, -4.4, -0.5]}>
         <mesh ref={beaconRef}>
           <icosahedronGeometry args={[0.95, 2]} />
           <meshStandardMaterial
@@ -441,7 +447,6 @@ export const ObsidianWorldCanvas: React.FC<ObsidianWorldCanvasProps> = ({
   return (
     <WebGLErrorBoundary fallback={cssFallback}>
       <div className="fixed inset-0 z-0 pointer-events-none">
-        {/* Radial atmospheric haze matching hero_3d_ui */}
         <div
           className="absolute inset-0"
           style={{
@@ -462,7 +467,6 @@ export const ObsidianWorldCanvas: React.FC<ObsidianWorldCanvasProps> = ({
         >
           <fog attach="fog" args={['#050508', 10, 30]} />
 
-          {/* Procedural Studio HDRI Environment for crisp glass & chrome specular highlights */}
           <Environment resolution={256}>
             <group rotation={[-Math.PI / 3, 0, 1]}>
               <Lightformer
@@ -499,9 +503,13 @@ export const ObsidianWorldCanvas: React.FC<ObsidianWorldCanvasProps> = ({
           </Environment>
 
           <FloorLights activeFloor={activeFloor} />
-          <ElevatorCameraRig scrollProgressRef={scrollProgressRef} pointerRef={pointerRef} />
+          <ElevatorCameraRig
+            scrollProgressRef={scrollProgressRef}
+            pointerRef={pointerRef}
+            activeFloor={activeFloor}
+          />
           <CoreMonolith scrollProgressRef={scrollProgressRef} pointerRef={pointerRef} />
-          <TechClusterMesh activeClusterIndex={activeClusterIndex} />
+          <TechClusterMesh activeClusterIndex={activeClusterIndex} activeFloor={activeFloor} />
           <SignalBeaconAndGrid />
           <Sparkles
             count={55}

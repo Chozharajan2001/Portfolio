@@ -80,17 +80,40 @@ function App() {
     return () => observer.disconnect();
   }, []);
 
-  // Cmd+K / Ctrl+K shortcut for Command Palette
+  // Cmd+K / Ctrl+K shortcut for Command Palette + 1-5 Elevator Floor hotkeys
   useEffect(() => {
     const handleKey = (e: KeyboardEvent) => {
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
         e.preventDefault();
         setCommandOpen((v) => !v);
+        return;
+      }
+
+      if (commandOpen || selectedProject) return;
+      const target = e.target as HTMLElement | null;
+      const isEditing =
+        target &&
+        (target.tagName === 'INPUT' ||
+          target.tagName === 'TEXTAREA' ||
+          target.tagName === 'SELECT' ||
+          target.isContentEditable);
+      if (isEditing || e.metaKey || e.ctrlKey || e.altKey) return;
+
+      const idx = Number(e.key) - 1;
+      if (idx >= 0 && idx < FLOORS.length) {
+        const floor = FLOORS[idx];
+        setActiveFloor(floor.id);
+        const el = document.getElementById(`floor-${floor.id}`);
+        if (el && lenisRef.current) {
+          lenisRef.current.scrollTo(el, { offset: 0, duration: 1.1 });
+        } else {
+          el?.scrollIntoView({ behavior: 'smooth' });
+        }
       }
     };
     window.addEventListener('keydown', handleKey);
     return () => window.removeEventListener('keydown', handleKey);
-  }, []);
+  }, [commandOpen, selectedProject]);
 
   const handleSelectFloor = useCallback((floorId: FloorId) => {
     setActiveFloor(floorId);

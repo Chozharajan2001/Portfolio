@@ -31,12 +31,23 @@ export const SignalFloor: React.FC<SignalFloorProps> = ({ onSelectFloor }) => {
     text: string;
   } | null>(null);
   const [copiedEmail, setCopiedEmail] = useState(false);
+  const [copiedPhone, setCopiedPhone] = useState(false);
 
   const handleCopyEmail = async () => {
     try {
       await navigator.clipboard.writeText(CONTACT_INFO.email);
       setCopiedEmail(true);
       setTimeout(() => setCopiedEmail(false), 2000);
+    } catch {
+      // Fallback ignored if clipboard permission unavailable
+    }
+  };
+
+  const handleCopyPhone = async () => {
+    try {
+      await navigator.clipboard.writeText(CONTACT_INFO.phone);
+      setCopiedPhone(true);
+      setTimeout(() => setCopiedPhone(false), 2000);
     } catch {
       // Fallback ignored if clipboard permission unavailable
     }
@@ -242,14 +253,30 @@ export const SignalFloor: React.FC<SignalFloorProps> = ({ onSelectFloor }) => {
                 </button>
               </div>
 
-              {/* Phone */}
-              <a
-                href={CONTACT_INFO.phoneHref}
-                className="flex items-center gap-3 rounded-xl bg-white/[0.03] border border-white/10 p-3.5 hover:border-sky-400/35 transition-colors"
-              >
-                <Phone className="w-4 h-4 text-amber-400 shrink-0" />
-                <span className="text-xs sm:text-sm text-slate-200">{CONTACT_INFO.phone}</span>
-              </a>
+              {/* Phone + 1-click copy */}
+              <div className="flex items-center justify-between gap-2 rounded-xl bg-white/[0.03] border border-white/10 p-3.5">
+                <a
+                  href={CONTACT_INFO.phoneHref}
+                  className="flex items-center gap-3 min-w-0 group"
+                >
+                  <Phone className="w-4 h-4 text-amber-400 shrink-0" />
+                  <span className="text-xs sm:text-sm text-slate-200 group-hover:text-amber-300 truncate">
+                    {CONTACT_INFO.phone}
+                  </span>
+                </a>
+                <button
+                  type="button"
+                  onClick={handleCopyPhone}
+                  aria-label="Copy phone number"
+                  className="p-1.5 rounded-lg bg-white/5 hover:bg-white/10 text-slate-300 shrink-0"
+                >
+                  {copiedPhone ? (
+                    <Check className="w-3.5 h-3.5 text-emerald-400" />
+                  ) : (
+                    <Copy className="w-3.5 h-3.5" />
+                  )}
+                </button>
+              </div>
 
               {/* Location (non-dead badge) */}
               <div className="flex items-center gap-3 rounded-xl bg-white/[0.03] border border-white/10 p-3.5">
